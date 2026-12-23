@@ -22,7 +22,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         os.getenv("BASE_URL", "http://localhost:3000"),
-        # "https://count-vision-frontend.vercel.app"
+         "https://count-vision-frontend.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
