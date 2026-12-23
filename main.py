@@ -17,11 +17,13 @@ import base64
 # Initialize FastAPI
 app = FastAPI(title="CountVision API")
 
-
-# Allow requests from our local Next.js website
+# Allow requests from frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[os.getenv("base_url")],  # Allow requests from the frontend
+    allow_origins=[
+        os.getenv("BASE_URL", "http://localhost:3000"),
+        # "https://count-vision-frontend.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
